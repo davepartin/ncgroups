@@ -171,7 +171,7 @@ export default function PasteBlastModal({ onClose }) {
                 </span>
               )}
             </div>
-            <p className="text-xs text-gray-400 mb-4">"Reply STOP to opt out" is added automatically</p>
+            <p className="text-xs text-gray-400 mb-4">"Reply STOP to opt out of all NC texts" is added automatically</p>
 
             {error && (
               <div className="bg-nc-rose/10 text-nc-rose text-sm px-4 py-3 rounded-lg mb-4">

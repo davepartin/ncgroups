@@ -89,7 +89,7 @@ export default function TextBlastModal({ recipients, filters, filterDescription,
               disabled={sending}
             />
 
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex justify-between items-center mb-1">
               <span className={`text-sm ${isOverLimit ? 'text-nc-rose font-medium' : 'text-gray-500'}`}>
                 {charCount}/1600 characters
               </span>
@@ -97,6 +97,7 @@ export default function TextBlastModal({ recipients, filters, filterDescription,
                 Est. cost: ${(recipientCount * 0.01).toFixed(2)}
               </span>
             </div>
+            <p className="text-xs text-gray-400 mb-4">"Reply STOP to opt out of all NC texts" is added automatically</p>
 
             {error && (
               <div className="bg-nc-rose/10 text-nc-rose text-sm px-4 py-3 rounded-lg mb-4">

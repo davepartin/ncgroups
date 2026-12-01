@@ -142,7 +142,9 @@ router.post('/webhook', validateTwilioWebhook, async (req, res) => {
       }
     }
 
-    // Respond with empty TwiML (Twilio expects XML response)
+    // Empty TwiML: the app records consent but does not send a confirmation.
+    // Twilio's STOP/START auto-reply (or Advanced Opt-Out on the Messaging
+    // Service) is what the person sees.
     res.set('Content-Type', 'text/xml');
     res.status(200).send('<Response></Response>');
   } catch (error) {
