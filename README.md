@@ -9,7 +9,7 @@ A staff-only app for managing church contacts and enabling quick group communica
 - 🔍 **Smart Filtering**: Filter by group AND demographic (e.g., "Adult Ladies in Hospitality")
 - 💬 **Group Text**: Open native SMS with multiple recipients
 - 📢 **Text Blast**: Send announcements via Twilio (one-way)
-- 🚫 **Consent Tracking**: START and STOP preferences follow the phone number and are honored everywhere
+- 🚫 **Consent Tracking**: START and STOP preferences follow the phone number. STOP opts a number out of all Neighborhood Church texts (every group uses one Twilio number), not just the group that last texted.
 - 📋 **Paste & Text**: Paste a clean list or an Obsidian table column without losing the existing mobile workflow
 
 ## Tech Stack
@@ -92,7 +92,9 @@ A staff-only app for managing church contacts and enabling quick group communica
 
 ## NC Vault Sync
 
-The staff-safe NC Obsidian vault is the source of truth for people, groups, contact information, and group membership. NCGroups stores a published copy for fast use on staff phones. Text consent stays in NCGroups because it changes through Twilio START and STOP replies. New phone numbers start opted in (a number given to the church is treated as consent to receive church texts). Existing consent records are not changed by vault sync or person create, so STOP and other opt-outs stay opted out.
+The staff-safe NC Obsidian vault is the source of truth for people, groups, contact information, and group membership. NCGroups stores a published copy for fast use on staff phones. Text consent stays in NCGroups because it changes through Twilio START and STOP replies. STOP unsubscribes the number from all Neighborhood Church texts, not one group. New phone numbers start opted in (a number given to the church is treated as consent to receive church texts). Existing consent records are not changed by vault sync or person create, so STOP and other opt-outs stay opted out.
+
+Outgoing blasts append `Reply STOP to opt out of all NC texts`. The app records STOP/START in the database and does not send a confirmation reply (Twilio's auto-reply does). To customize that auto-reply, use Advanced Opt-Out on the Twilio Messaging Service that owns the church number.
 
 The publisher always previews changes first and reports creates, updates, archives, shared phones, and matching conflicts. It only applies the same reviewed payload and never sends a text.
 

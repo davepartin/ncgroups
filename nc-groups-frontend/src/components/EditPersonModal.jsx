@@ -247,7 +247,7 @@ export default function EditPersonModal({ person, groups, onClose, onSave, onDel
               <option value="OptedOut">Opted out</option>
             </select>
             <p className="text-xs text-gray-500 mt-1">
-              START records an opt-in. STOP records an opt-out for everyone sharing this phone number.
+              START records an opt-in. STOP opts this number out of all Neighborhood Church texts (every group), for everyone sharing it.
             </p>
           </div>
 

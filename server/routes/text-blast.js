@@ -10,6 +10,7 @@ import 'dotenv/config';
 import { Router } from 'express';
 import twilio from 'twilio';
 import prisma from '../db.js';
+import { OPT_OUT_FOOTER } from '../services/sms-opt-out.js';
 import { adultTextingEligibilityWhere } from '../services/texting-eligibility.js';
 
 const router = Router();
@@ -20,9 +21,6 @@ const twilioClient = twilio(
   process.env.TWILIO_AUTH_TOKEN
 );
 const TWILIO_PHONE_NUMBER = process.env.TWILIO_PHONE_NUMBER;
-
-// Opt-out footer added to every message
-const OPT_OUT_FOOTER = '\n\nReply STOP to opt out';
 const SENDABLE_CONSENT = new Set(['Legacy', 'OptedIn']);
 
 async function uniqueConsentedRecipients(people) {
